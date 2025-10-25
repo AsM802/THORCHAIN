@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,21 +42,41 @@
             </tr>
         </thead>
         <tbody>
-            <% data.forEach(row => { %>
-                <tr>
-                    <td><%= row.time %></td>
-                    <td><%= row.source_token %></td>
-                    <td><%= row.source_chain_name %></td>
-                    <td><%= row.source_wallet_address %></td>
-                    <td><%= row.destination_token %></td>
-                    <td><%= row.destination_chain_name %></td>
-                    <td><%= row.destination_wallet_address %></td>
-                    <td><%= row.USD_value %></td>
-                    <td><%= row.integrator_bridge_app_name %></td>
-                </tr>
-            <% }); %>
+            <!-- Data will be inserted here -->
         </tbody>
     </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/thorchain-data')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#transactions-table tbody');
+                    data.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${row.time}</td>
+                            <td>${row.source_token}</td>
+                            <td>${row.source_chain_name}</td>
+                            <td>${row.source_wallet_address}</td>
+                            <td>${row.destination_token}</td>
+                            <td>${row.destination_chain_name}</td>
+                            <td>${row.destination_wallet_address}</td>
+                            <td>${row.USD_value}</td>
+                            <td>${row.integrator_bridge_app_name}</td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    const tableBody = document.querySelector('#transactions-table tbody');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td colspan="9">Error loading data. Please check the console for details.</td>`;
+                    tableBody.appendChild(tr);
+                });
+        });
+    </script>
 
 </body>
 </html>
