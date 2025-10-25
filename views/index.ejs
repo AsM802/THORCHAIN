@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THORChain Transactions</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>THORChain Transactions</h1>
+
+    <table id="transactions-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Source Token</th>
+                <th>Source Chain</th>
+                <th>Source Wallet</th>
+                <th>Destination Token</th>
+                <th>Destination Chain</th>
+                <th>Destination Wallet</th>
+                <th>USD Value</th>
+                <th>Integrator</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.time %></td>
+                    <td><%= row.source_token %></td>
+                    <td><%= row.source_chain_name %></td>
+                    <td><%= row.source_wallet_address %></td>
+                    <td><%= row.destination_token %></td>
+                    <td><%= row.destination_chain_name %></td>
+                    <td><%= row.destination_wallet_address %></td>
+                    <td><%= row.USD_value %></td>
+                    <td><%= row.integrator_bridge_app_name %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+</body>
+</html>
